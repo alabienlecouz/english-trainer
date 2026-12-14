@@ -14,7 +14,7 @@ L'application tourne sur votre ordinateur, avec **votre propre compte Claude**. 
 Il faut [Node.js](https://nodejs.org) 20.9 ou plus récent.
 
 ```bash
-git clone <adresse-du-depot>
+git clone https://github.com/alabienlecouz/english-trainer
 cd english-trainer
 npm install
 ```
