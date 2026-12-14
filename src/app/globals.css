@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --sunken: #e9edf1;
+  --ink: #17212b;
+  --muted: #566472;
+  --line: #d3dae1;
+  --accent: #1f4e8c;
+  --on-accent: #ffffff;
+  --accent-soft: #dfe9f6;
+  --good: #17683f;
+  --good-soft: #def2e6;
+  --bad: #a8322a;
+  --bad-soft: #fbe5e2;
+  --mark: #ffe27a;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11171d;
+  --surface: #192129;
+  --sunken: #222c36;
+  --ink: #dfe6ec;
+  --muted: #98a6b3;
+  --line: #313d49;
+  --accent: #8ab8f0;
+  --on-accent: #0f1a26;
+  --accent-soft: #1f3148;
+  --good: #7fd3a3;
+  --good-soft: #17372a;
+  --bad: #f2a097;
+  --bad-soft: #45231f;
+  --mark: #6b5714;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-mark: var(--mark);
+  --font-sans: var(--font-ui), system-ui, sans-serif;
+  --font-serif: var(--font-reading), Georgia, serif;
+  --animate-stage: stage 320ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes stage {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  transition: background-color 200ms, color 200ms;
+}
+
+button:not(:disabled), label { cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Visually hidden radios pass their focus ring on to the card around them. */
+label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
